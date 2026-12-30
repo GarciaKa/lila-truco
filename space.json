@@ -1,0 +1,8 @@
+{
+  "description": "Truco Paulista e Mineiro, 1x1, 2x2 e 3x3, direto do celular — sem baixar nada. Escolha seu personagem, crie a sala e chame a turma! 🃏✦",
+  "entry": "client/dist/index.html",
+  "name": "LILA TRUCO",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "lila-truco"
+}
