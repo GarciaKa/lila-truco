@@ -10,7 +10,8 @@
     "zod": "4.4.3",
     "@tailwindcss/vite": "4.1.13",
     "express": "^4.21.2",
-    "pg": "^8.13.1"
+    "pg": "^8.13.1",
+    "tsx": "^4.19.2"
   },
   "description": "LILA TRUCO — truco brasileiro multiplayer online (Paulista e Mineiro, 1x1, 2x2 e 3x3), direto do celular.",
   "devDependencies": {
@@ -31,10 +32,8 @@
   "private": true,
   "scripts": {
     "dev": "vite --config client/vite.config.ts --host 0.0.0.0",
-    "build": "vite build --config client/vite.config.ts && tsc --noEmit -p server/tsconfig.json",
-    "start": "node server/dist/index.js",
-    "build:server": "tsc -p server/tsconfig.json",
-    "build:client": "vite build --config client/vite.config.ts"
+    "build": "vite build --config client/vite.config.ts",
+    "start": "tsx server/src/index.ts"
   },
   "type": "module",
   "version": "1.0.0"
