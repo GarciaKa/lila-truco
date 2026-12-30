@@ -4,11 +4,6 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
-  SafeAreaTopScrim,
-  setFailureNoticeText,
-  useSpaceViewer,
-} from "@hatch/space-sdk/client";
-import {
   ArrowLeft,
   BookOpen,
   Bot,
@@ -23,13 +18,11 @@ import {
   VolumeX,
   Vibrate,
 } from "lucide-react";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 import { api } from "./api";
 import { QrScanner } from "./QrScanner";
 import { extractRoomCode } from "./qr";
 
-const FIELDS = actionFields<typeof Actions>();
 import { RoomScreen } from "./Mesa";
 import {
   Avatar,
@@ -50,7 +43,6 @@ import {
   type Settings,
 } from "./ui";
 
-setFailureNoticeText(() => "Algo deu errado. Tente de novo.");
 
 type Screen =
   | "home"
@@ -64,8 +56,6 @@ type Screen =
   | "room";
 
 export function App() {
-  // Habilita a sincronização push entre aparelhos quando há viewer.
-  useSpaceViewer();
   const [profile, setProfile] = useState<Profile>(() => loadProfile());
   const [settings, setSettingsState] = useState<Settings>(() => loadSettings());
   const [screen, setScreen] = useState<Screen>("home");
@@ -120,7 +110,6 @@ export function App() {
 
   return (
     <div className={settings.reducedMotion ? "reduced-motion" : undefined}>
-      <SafeAreaTopScrim backgroundColor="var(--bg)" />
       {screen === "room" && roomCode ? (
         <RoomScreen
           profile={profile}
@@ -811,7 +800,6 @@ function JoinScreen({
           placeholder="LILA-4821"
           autoComplete="off"
           autoCapitalize="characters"
-          {...FIELDS.joinRoom.code}
           className="mt-2 w-full rounded-3xl bg-[rgba(46,16,96,0.85)] px-5 py-4 text-center text-3xl font-black tracking-[0.15em] text-white outline-none placeholder:text-white/30"
           style={{ border: "2px solid var(--border)" }}
         />
@@ -904,7 +892,6 @@ function ProfileScreen({
             value={nickname}
             onChange={(event) => setNickname(event.target.value)}
             placeholder="Como a turma te chama?"
-            {...FIELDS.updateProfile.nickname}
             autoComplete="nickname"
             className="mt-1.5 w-full rounded-2xl bg-[rgba(46,16,96,0.85)] px-4 py-3 text-lg font-black text-white outline-none placeholder:text-white/30"
             style={{ border: "2px solid var(--border)" }}
