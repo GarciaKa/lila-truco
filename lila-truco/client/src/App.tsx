@@ -18,7 +18,6 @@ import {
   VolumeX,
   Vibrate,
 } from "lucide-react";
-import type { Actions } from "../../server/src/actions";
 import { api } from "./api";
 import { QrScanner } from "./QrScanner";
 import { extractRoomCode } from "./qr";
