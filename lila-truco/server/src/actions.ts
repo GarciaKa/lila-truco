@@ -4,7 +4,7 @@
 // secreto guardado no aparelho (nunca compartilhado), o que permite
 // reconexão ao mesmo assento/cartas/placar.
 
-import { defineAction, z, type ActionsModule, type Ctx } from "@hatch/space-sdk";
+import { defineAction, z, type ActionsModule, type Ctx } from "./runtime";
 import { and, asc, eq } from "drizzle-orm";
 import * as schema from "./schema";
 import {
