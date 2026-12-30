@@ -1,0 +1,1 @@
+ALTER TABLE players ADD COLUMN is_bot integer NOT NULL DEFAULT 0;

@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+/* Fontes da identidade (arquivos próprios, subconjunto latino):
+   display condensada pesada + serifada itálica, como no site da lila. */
+@font-face {
+  font-family: "Lila Display";
+  src: url("./assets/fonts/lila-display.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lila Serif";
+  src: url("./assets/fonts/lila-serif.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* LILA TRUCO — identidade do site da lila.: gradiente roxo vibrante
+   (lilás claro → violeta elétrico → roxo profundo), texto creme e
+   rosa pastel como cor de afeto/destaque, nos dois modos. */
+:root {
+  color-scheme: dark;
+  --bg: #47139c;
+  --surface: rgba(46, 16, 96, 0.55);
+  --surface-2: rgba(46, 16, 96, 0.75);
+  --text: #fff7e8;
+  --dim: #e6d7ff;
+  --border: rgba(255, 247, 232, 0.3);
+  --accent: #7c3aed;
+  --on-accent: #fff7e8;
+  --creme: #fff7e8;
+  --rosa: #f6a8c9;
+  --rosa-claro: #fbd3e4;
+  --rosa-forte: #c24d7e;
+  --roxo: #7c3aed;
+  --roxo-escuro: #3a136e;
+  --violeta: #6d28d9;
+  --lilas: #cdb2f2;
+  --lavanda: #efe6ff;
+  --radius: 20px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(900px 620px at 8% -6%, rgba(196, 181, 253, 0.85), transparent 62%),
+    radial-gradient(760px 560px at 108% 112%, rgba(246, 168, 201, 0.28), transparent 60%),
+    linear-gradient(155deg, #a58cff 0%, #7b3fe4 34%, #5e21c9 66%, #47139c 100%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* Contraste tipográfico do site: sans condensada maiúscula pesada +
+   palavra serifada itálica minúscula em rosa pastel. */
+.font-display {
+  font-family: "Lila Display", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.font-serif-it {
+  font-family: "Lila Serif", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  text-transform: lowercase;
+  color: var(--rosa-claro);
+}
+.logo-lila {
+  font-family: "Lila Serif", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--creme);
+}
+
+/* Botão principal do site: pílula creme, texto roxo escuro. */
+.btn-creme {
+  background: linear-gradient(90deg, #fff7e8, #ffe9f3);
+  color: #3a136e;
+  box-shadow: 0 12px 30px rgba(46, 16, 96, 0.35);
+}
+.btn-creme:active { transform: scale(0.98); }
+.btn-soft {
+  background: rgba(255, 247, 232, 0.14);
+  color: var(--creme);
+  border: 1px solid rgba(255, 247, 232, 0.35);
+  backdrop-filter: blur(6px);
+}
+.btn-soft:active { transform: scale(0.98); }
+
+/* Pontinhos halftone do site. */
+.halftone {
+  background-image: radial-gradient(rgba(255, 247, 232, 0.55) 1.6px, transparent 1.7px);
+  background-size: 13px 13px;
+  -webkit-mask-image: radial-gradient(closest-side, black 30%, transparent 100%);
+  mask-image: radial-gradient(closest-side, black 30%, transparent 100%);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* Movimento da Lila e da turma: flutuação leve e natural, sem deformar,
+   sem girar demais e sem cortar anteninha/orelhas. */
+@keyframes lila-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes lila-pop {
+  0% { transform: scale(0.94) translateY(4px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes lila-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(246, 168, 201, 0.55), 0 12px 30px rgba(46, 16, 96, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(246, 168, 201, 0), 0 12px 38px rgba(46, 16, 96, 0.6); }
+}
+@keyframes lila-bubble {
+  0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+  15% { transform: translateY(0) scale(1.1); opacity: 1; }
+  25% { transform: translateY(0) scale(1); }
+  85% { opacity: 1; }
+  100% { transform: translateY(-14px) scale(0.95); opacity: 0; }
+}
+@keyframes lila-confetti {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0.7; }
+}
+@keyframes lila-deal {
+  0% { transform: translateY(14px) rotate(-2deg); opacity: 0; }
+  100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+@keyframes lila-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes lila-truco-zoom {
+  0% { transform: scale(0.82) translateY(10px); opacity: 0; }
+  60% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.anim-float { animation: lila-float 3.6s ease-in-out infinite; transform-origin: 50% 88%; will-change: transform; }
+.anim-pop { animation: lila-pop 0.32s ease-out both; }
+.anim-pulse-glow { animation: lila-pulse-glow 1.8s ease-in-out infinite; }
+.anim-bubble { animation: lila-bubble 3.2s ease-out both; }
+.anim-deal { animation: lila-deal 0.4s ease-out both; }
+.anim-shake { animation: lila-shake 0.45s ease-in-out; }
+.anim-truco { animation: lila-truco-zoom 0.45s ease-out both; transform-origin: 50% 88%; }
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
